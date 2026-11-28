@@ -510,7 +510,7 @@
                       "group": "",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum(rate(workqueue_depth{job=\"apiserver\", instance=~\"$instance\", cluster=\"$cluster\"}[$__rate_interval])) by (instance, name)",
+                        "expr": "sum(workqueue_depth{job=\"apiserver\", instance=~\"$instance\", cluster=\"$cluster\"}) by (instance, name)",
                         "format": "time_series",
                         "intervalFactor": 2,
                         "legendFormat": "{{instance}} {{name}}"

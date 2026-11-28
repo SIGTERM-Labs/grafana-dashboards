@@ -1211,23 +1211,6 @@
                           "value": "Bps"
                         }
                       ]
-                    },
-                    {
-                      "matcher": {
-                        "id": "byName",
-                        "options": "Pod"
-                      },
-                      "properties": [
-                        {
-                          "id": "links",
-                          "value": [
-                            {
-                              "title": "Drill down to pods",
-                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23/k8s-resources-pod?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
-                            }
-                          ]
-                        }
-                      ]
                     }
                   ]
                 }
@@ -1860,7 +1843,7 @@
                         },
                         "spec": {
                           "editorMode": "code",
-                          "expr": "sum(cluster:namespace:pod_memory:active:kube_pod_container_resource_requests{namespace=\"$namespace\"}) by (pod)",
+                          "expr": "sum(kube_pod_container_resource_requests{job=\"kube-state-metrics\", namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{job=\"kube-state-metrics\", namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
                           "format": "table",
                           "instant": true
                         }
@@ -1881,7 +1864,7 @@
                         },
                         "spec": {
                           "editorMode": "code",
-                          "expr": "sum(container_memory_working_set_bytes{job=\"kubelet\", namespace=\"$namespace\",container!=\"\", image!=\"\"}) by (pod) / sum(cluster:namespace:pod_memory:active:kube_pod_container_resource_requests{namespace=\"$namespace\"}) by (pod)",
+                          "expr": "sum(container_memory_working_set_bytes{job=\"kubelet\", namespace=\"$namespace\",container!=\"\", image!=\"\"}) by (pod) / sum(kube_pod_container_resource_requests{job=\"kube-state-metrics\", namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{job=\"kube-state-metrics\", namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
                           "format": "table",
                           "instant": true
                         }
@@ -1901,7 +1884,7 @@
                           "name": "${datasource}"
                         },
                         "spec": {
-                          "expr": "sum(cluster:namespace:pod_memory:active:kube_pod_container_resource_limits{namespace=\"$namespace\"}) by (pod)",
+                          "expr": "sum(kube_pod_container_resource_limits{job=\"kube-state-metrics\", namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{job=\"kube-state-metrics\", namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
                           "format": "table",
                           "instant": true
                         }
@@ -1922,7 +1905,7 @@
                         },
                         "spec": {
                           "editorMode": "code",
-                          "expr": "sum(container_memory_working_set_bytes{job=\"kubelet\", namespace=\"$namespace\",container!=\"\", image!=\"\"}) by (pod) / sum(cluster:namespace:pod_memory:active:kube_pod_container_resource_limits{namespace=\"$namespace\"}) by (pod)",
+                          "expr": "sum(container_memory_working_set_bytes{job=\"kubelet\", namespace=\"$namespace\",container!=\"\", image!=\"\"}) by (pod) / sum(kube_pod_container_resource_limits{job=\"kube-state-metrics\", namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{job=\"kube-state-metrics\", namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
                           "format": "table",
                           "instant": true
                         }
@@ -2105,23 +2088,6 @@
                         {
                           "id": "unit",
                           "value": "percentunit"
-                        }
-                      ]
-                    },
-                    {
-                      "matcher": {
-                        "id": "byName",
-                        "options": "Pod"
-                      },
-                      "properties": [
-                        {
-                          "id": "links",
-                          "value": [
-                            {
-                              "title": "Drill down to pods",
-                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23/k8s-resources-pod?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
-                            }
-                          ]
                         }
                       ]
                     }
@@ -2393,8 +2359,8 @@
                           "id": "links",
                           "value": [
                             {
-                              "title": "Drill down to pods",
-                              "url": "/d/6581e46e4e5c7ba40a07646395ef7b23/k8s-resources-pod?${datasource:queryparam}&var-cluster=$cluster&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
+                              "title": "Drill down to pod network",
+                              "url": "/d/7a18067ce943a40ae25454675c19ff5c/network-usage-pod?${datasource:queryparam}&var-namespace=$namespace&var-pod=${__data.fields.Pod}"
                             }
                           ]
                         }
