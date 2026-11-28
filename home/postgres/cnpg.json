@@ -11920,7 +11920,7 @@
             "text": "",
             "value": ""
           },
-          "definition": "label_values(kube_pod_status_ready{pod=~\".*cloudnative-pg.+|cnpg-controller-manager.+\"},namespace)",
+          "definition": "query_result(group by (namespace) (controller_runtime_webhook_requests_total{webhook=\"/mutate-postgresql-cnpg-io-v1-cluster\"}) or group by (namespace) (kube_pod_status_ready{pod=~\".*cloudnative-pg.+|cnpg-controller-manager.+\"}))",
           "description": "Namespace where the CNPG operator is located",
           "hide": "dontHide",
           "includeAll": false,
@@ -11935,14 +11935,13 @@
             "group": "prometheus",
             "kind": "DataQuery",
             "spec": {
-              "qryType": 1,
-              "query": "label_values(kube_pod_status_ready{pod=~\".*cloudnative-pg.+|cnpg-controller-manager.+\"},namespace)",
-              "refId": "PrometheusVariableQueryEditor-VariableQuery"
+              "query": "query_result(group by (namespace) (controller_runtime_webhook_requests_total{webhook=\"/mutate-postgresql-cnpg-io-v1-cluster\"}) or group by (namespace) (kube_pod_status_ready{pod=~\".*cloudnative-pg.+|cnpg-controller-manager.+\"}))",
+              "refId": "StandardVariableQuery"
             },
             "version": "v0"
           },
           "refresh": "onTimeRangeChanged",
-          "regex": "",
+          "regex": "/namespace=\"(?\u003ctext\u003e[^\"]+)/g",
           "skipUrlSync": false,
           "sort": "disabled"
         }
