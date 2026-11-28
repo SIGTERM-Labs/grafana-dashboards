@@ -2141,7 +2141,7 @@
             "group": "prometheus",
             "kind": "DataQuery",
             "spec": {
-              "__legacyStringValue": "label_values(prometheus_build_info{job=\"prometheus-k8s\",namespace=\"monitoring\"}, job)"
+              "__legacyStringValue": "label_values(prometheus_build_info{namespace=\"monitoring\"}, job)"
             },
             "version": "v0"
           },
