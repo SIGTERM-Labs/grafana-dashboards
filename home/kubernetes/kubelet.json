@@ -73,7 +73,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "s"
+                },
                 "overrides": []
               },
               "options": {
@@ -201,7 +203,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ops"
+                },
                 "overrides": []
               },
               "options": {
@@ -329,7 +333,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "s"
+                },
                 "overrides": []
               },
               "options": {
@@ -436,7 +442,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ops"
+                },
                 "overrides": []
               },
               "options": {
@@ -545,7 +553,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ops"
+                },
                 "overrides": []
               },
               "options": {
@@ -654,7 +664,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "s"
+                },
                 "overrides": []
               },
               "options": {
@@ -763,7 +775,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ops"
+                },
                 "overrides": []
               },
               "options": {
@@ -870,7 +884,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "s"
+                },
                 "overrides": []
               },
               "options": {
@@ -978,7 +994,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ops"
+                },
                 "overrides": []
               },
               "options": {
@@ -1085,7 +1103,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "s"
+                },
                 "overrides": []
               },
               "options": {
@@ -1261,7 +1281,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "s"
+                },
                 "overrides": []
               },
               "options": {
@@ -1431,7 +1453,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ops"
+                },
                 "overrides": []
               },
               "options": {
@@ -1538,7 +1562,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "s"
+                },
                 "overrides": []
               },
               "options": {
@@ -1645,7 +1671,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "bytes"
+                },
                 "overrides": []
               },
               "options": {
@@ -2311,7 +2339,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ops"
+                },
                 "overrides": []
               },
               "options": {
@@ -2418,7 +2448,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ops"
+                },
                 "overrides": []
               },
               "options": {
