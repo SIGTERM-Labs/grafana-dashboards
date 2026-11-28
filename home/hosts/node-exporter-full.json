@@ -13304,7 +13304,7 @@
                 },
                 "fieldConfig": {
                   "defaults": {
-                    "unit": "bytes",
+                    "unit": "Bps",
                     "decimals": 0,
                     "min": 0,
                     "thresholds": {
@@ -28183,16 +28183,16 @@
           "kind": "CustomVariable",
           "spec": {
             "name": "diskdevices",
-            "query": "[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+",
+            "query": "[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+|sata[0-9]+",
             "current": {
-              "text": "[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+",
-              "value": "[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+"
+              "text": "[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+|sata[0-9]+",
+              "value": "[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+|sata[0-9]+"
             },
             "options": [
               {
                 "selected": true,
-                "text": "[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+",
-                "value": "[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+"
+                "text": "[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+|sata[0-9]+",
+                "value": "[a-z]+|nvme[0-9]+n[0-9]+|mmcblk[0-9]+|sata[0-9]+"
               }
             ],
             "multi": false,
