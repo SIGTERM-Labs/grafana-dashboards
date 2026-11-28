@@ -940,7 +940,7 @@
                           "expr": "histogram_quantile(0.9, sum by(le) (rate(envoy_http_downstream_rq_time_bucket[5m])))",
                           "format": "time_series",
                           "intervalFactor": 1,
-                          "legendFormat": "{{service}} 90%",
+                          "legendFormat": "90%",
                           "range": true
                         }
                       },
@@ -963,7 +963,7 @@
                           "expr": "histogram_quantile(0.5, sum by(le) (rate(envoy_http_downstream_rq_time_bucket[5m])))",
                           "format": "time_series",
                           "intervalFactor": 1,
-                          "legendFormat": "{{service}} 50% ",
+                          "legendFormat": "50%",
                           "range": true
                         }
                       },
@@ -986,7 +986,7 @@
                           "expr": "histogram_quantile(0.99, sum by(le) (rate(envoy_http_downstream_rq_time_bucket[5m])))",
                           "format": "time_series",
                           "intervalFactor": 1,
-                          "legendFormat": "{{service}} 99%",
+                          "legendFormat": "99%",
                           "range": true
                         }
                       },
@@ -1964,6 +1964,7 @@
                 },
                 "fieldConfig": {
                   "defaults": {
+                    "unit": "Bps",
                     "thresholds": {
                       "mode": "absolute",
                       "steps": [
@@ -2188,6 +2189,7 @@
                 },
                 "fieldConfig": {
                   "defaults": {
+                    "unit": "Bps",
                     "thresholds": {
                       "mode": "absolute",
                       "steps": [
@@ -2300,6 +2302,7 @@
                 },
                 "fieldConfig": {
                   "defaults": {
+                    "unit": "Bps",
                     "thresholds": {
                       "mode": "absolute",
                       "steps": [
@@ -2409,6 +2412,7 @@
                 },
                 "fieldConfig": {
                   "defaults": {
+                    "unit": "Bps",
                     "thresholds": {
                       "mode": "absolute",
                       "steps": [

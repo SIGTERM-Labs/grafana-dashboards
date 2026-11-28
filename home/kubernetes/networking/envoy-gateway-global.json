@@ -3125,96 +3125,6 @@
             }
           }
         },
-        "panel-7": {
-          "kind": "Panel",
-          "spec": {
-            "id": 7,
-            "title": "Depth",
-            "description": "Current depth of watchable map.",
-            "links": [],
-            "data": {
-              "kind": "QueryGroup",
-              "spec": {
-                "queries": [
-                  {
-                    "kind": "PanelQuery",
-                    "spec": {
-                      "query": {
-                        "kind": "DataQuery",
-                        "group": "prometheus",
-                        "version": "v0",
-                        "datasource": {
-                          "name": "$datasource"
-                        },
-                        "spec": {
-                          "disableTextWrap": false,
-                          "editorMode": "builder",
-                          "expr": "sum by(runner) (watchable_depth{runner=~\"$Runner\", namespace=\"$Namespace\"})",
-                          "fullMetaSearch": false,
-                          "includeNullMetadata": true,
-                          "instant": false,
-                          "legendFormat": "__auto",
-                          "range": true,
-                          "useBackend": false
-                        }
-                      },
-                      "refId": "A",
-                      "hidden": false
-                    }
-                  }
-                ],
-                "transformations": [],
-                "queryOptions": {}
-              }
-            },
-            "vizConfig": {
-              "kind": "VizConfig",
-              "group": "stat",
-              "version": "11.0.0",
-              "spec": {
-                "options": {
-                  "colorMode": "value",
-                  "graphMode": "none",
-                  "justifyMode": "center",
-                  "orientation": "auto",
-                  "reduceOptions": {
-                    "calcs": [
-                      "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                  },
-                  "showPercentChange": false,
-                  "textMode": "value",
-                  "wideLayout": false
-                },
-                "fieldConfig": {
-                  "defaults": {
-                    "unit": "none",
-                    "thresholds": {
-                      "mode": "absolute",
-                      "steps": [
-                        {
-                          "value": null,
-                          "color": "green"
-                        },
-                        {
-                          "value": 80,
-                          "color": "red"
-                        }
-                      ]
-                    },
-                    "color": {
-                      "mode": "shades",
-                      "fixedColor": "super-light-blue"
-                    }
-                  },
-                  "overrides": []
-                }
-              }
-            }
-          }
-        },
         "panel-82": {
           "kind": "Panel",
           "spec": {
@@ -3561,24 +3471,6 @@
                         "kind": "GridLayoutItem",
                         "spec": {
                           "x": 10,
-                          "y": 0,
-                          "width": 2,
-                          "height": 7,
-                          "element": {
-                            "kind": "ElementReference",
-                            "name": "panel-7"
-                          },
-                          "repeat": {
-                            "mode": "variable",
-                            "value": "Runner",
-                            "direction": "v"
-                          }
-                        }
-                      },
-                      {
-                        "kind": "GridLayoutItem",
-                        "spec": {
-                          "x": 12,
                           "y": 0,
                           "width": 7,
                           "height": 7,
@@ -4114,13 +4006,13 @@
               },
               "spec": {
                 "qryType": 1,
-                "query": "label_values(watchable_depth,namespace)",
+                "query": "label_values(watchable_subscribe_total,namespace)",
                 "refId": "PrometheusVariableQueryEditor-VariableQuery"
               }
             },
             "regex": "",
             "sort": "disabled",
-            "definition": "label_values(watchable_depth,namespace)",
+            "definition": "label_values(watchable_subscribe_total,namespace)",
             "options": [],
             "multi": false,
             "includeAll": false,
@@ -4152,13 +4044,13 @@
               },
               "spec": {
                 "qryType": 1,
-                "query": "label_values(watchable_depth,runner)",
+                "query": "label_values(watchable_subscribe_total,runner)",
                 "refId": "PrometheusVariableQueryEditor-VariableQuery"
               }
             },
             "regex": "",
             "sort": "disabled",
-            "definition": "label_values(watchable_depth,runner)",
+            "definition": "label_values(watchable_subscribe_total,runner)",
             "options": [],
             "multi": true,
             "includeAll": true,
