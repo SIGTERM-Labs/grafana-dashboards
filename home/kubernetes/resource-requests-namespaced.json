@@ -1843,7 +1843,7 @@
                         },
                         "spec": {
                           "editorMode": "code",
-                          "expr": "sum(kube_pod_container_resource_requests{job=\"kube-state-metrics\", namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{job=\"kube-state-metrics\", namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
+                          "expr": "sum(kube_pod_container_resource_requests{namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
                           "format": "table",
                           "instant": true
                         }
@@ -1864,7 +1864,7 @@
                         },
                         "spec": {
                           "editorMode": "code",
-                          "expr": "sum(container_memory_working_set_bytes{job=\"kubelet\", namespace=\"$namespace\",container!=\"\", image!=\"\"}) by (pod) / sum(kube_pod_container_resource_requests{job=\"kube-state-metrics\", namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{job=\"kube-state-metrics\", namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
+                          "expr": "sum(container_memory_working_set_bytes{job=\"kubelet\", namespace=\"$namespace\",container!=\"\", image!=\"\"}) by (pod) / sum(kube_pod_container_resource_requests{namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
                           "format": "table",
                           "instant": true
                         }
@@ -1884,7 +1884,7 @@
                           "name": "${datasource}"
                         },
                         "spec": {
-                          "expr": "sum(kube_pod_container_resource_limits{job=\"kube-state-metrics\", namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{job=\"kube-state-metrics\", namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
+                          "expr": "sum(kube_pod_container_resource_limits{namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
                           "format": "table",
                           "instant": true
                         }
@@ -1905,7 +1905,7 @@
                         },
                         "spec": {
                           "editorMode": "code",
-                          "expr": "sum(container_memory_working_set_bytes{job=\"kubelet\", namespace=\"$namespace\",container!=\"\", image!=\"\"}) by (pod) / sum(kube_pod_container_resource_limits{job=\"kube-state-metrics\", namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{job=\"kube-state-metrics\", namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
+                          "expr": "sum(container_memory_working_set_bytes{job=\"kubelet\", namespace=\"$namespace\",container!=\"\", image!=\"\"}) by (pod) / sum(kube_pod_container_resource_limits{namespace=\"$namespace\", resource=\"memory\"} * on (namespace, pod) group_left() max by (namespace, pod) (kube_pod_status_phase{namespace=\"$namespace\", phase=~\"Pending|Running\"} == 1)) by (pod)",
                           "format": "table",
                           "instant": true
                         }
