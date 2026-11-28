@@ -1539,7 +1539,7 @@
                           "name": "${datasource}"
                         },
                         "spec": {
-                          "expr": "count(ceph_mon_quorum_status)",
+                          "expr": "count(ceph_mon_quorum_status == 1)",
                           "format": "time_series",
                           "instant": true,
                           "interval": "$interval",
@@ -2011,7 +2011,7 @@
                         },
                         "spec": {
                           "editorMode": "code",
-                          "expr": "ceph_unclean_pgs",
+                          "expr": "ceph_pg_total - ceph_pg_clean",
                           "format": "time_series",
                           "interval": "$interval",
                           "intervalFactor": 1,
@@ -2181,7 +2181,7 @@
                         },
                         "spec": {
                           "editorMode": "code",
-                          "expr": "ceph_pg_wait_backfill",
+                          "expr": "ceph_pg_backfill_wait",
                           "format": "time_series",
                           "interval": "$interval",
                           "intervalFactor": 1,
@@ -2349,7 +2349,7 @@
                         },
                         "spec": {
                           "editorMode": "code",
-                          "expr": "ceph_pg_backfill",
+                          "expr": "ceph_pg_backfilling",
                           "format": "time_series",
                           "interval": "$interval",
                           "intervalFactor": 1,
@@ -3032,7 +3032,7 @@
                           "name": "${datasource}"
                         },
                         "spec": {
-                          "expr": "count(ceph_osd_up) - count(ceph_osd_in)",
+                          "expr": "count(ceph_osd_in == 0) OR vector(0)",
                           "format": "time_series",
                           "instant": true,
                           "interval": "$interval",
@@ -4217,7 +4217,7 @@
                           "name": "${datasource}"
                         },
                         "spec": {
-                          "expr": "avg(rate(ceph_osd_op_r_latency_sum[5m]) / rate(ceph_osd_op_r_latency_count[5m]) >= 0)",
+                          "expr": "avg(rate(ceph_osd_op_r_latency_sum[5m]) / rate(ceph_osd_op_r_latency_count[5m]) >= 0) * 1000",
                           "format": "time_series",
                           "intervalFactor": 1,
                           "legendFormat": "read"
@@ -4238,7 +4238,7 @@
                           "name": "${datasource}"
                         },
                         "spec": {
-                          "expr": "avg(rate(ceph_osd_op_w_latency_sum[5m]) / rate(ceph_osd_op_w_latency_count[5m]) >= 0)",
+                          "expr": "avg(rate(ceph_osd_op_w_latency_sum[5m]) / rate(ceph_osd_op_w_latency_count[5m]) >= 0) * 1000",
                           "format": "time_series",
                           "intervalFactor": 1,
                           "legendFormat": "write"
@@ -4448,7 +4448,7 @@
                         },
                         "spec": {
                           "editorMode": "code",
-                          "expr": "avg(rate(ceph_osd_op_r_latency_sum[5m])/rate(ceph_osd_op_r_latency_count[5m]) >= 0)",
+                          "expr": "avg(rate(ceph_osd_op_r_latency_sum[5m])/rate(ceph_osd_op_r_latency_count[5m]) >= 0) * 1000",
                           "format": "time_series",
                           "instant": true,
                           "intervalFactor": 1
@@ -4548,7 +4548,7 @@
                           "name": "${datasource}"
                         },
                         "spec": {
-                          "expr": "avg(rate(ceph_osd_op_w_latency_sum[5m]) / rate(ceph_osd_op_w_latency_count[5m]) >= 0)",
+                          "expr": "avg(rate(ceph_osd_op_w_latency_sum[5m]) / rate(ceph_osd_op_w_latency_count[5m]) >= 0) * 1000",
                           "format": "time_series",
                           "instant": false,
                           "intervalFactor": 1
@@ -4777,7 +4777,7 @@
                 },
                 "fieldConfig": {
                   "defaults": {
-                    "unit": "decbytes",
+                    "unit": "Bps",
                     "thresholds": {
                       "mode": "absolute",
                       "steps": [
@@ -4855,7 +4855,7 @@
                         },
                         "spec": {
                           "editorMode": "code",
-                          "expr": "count(ALERTS{alertstate='firing'}) -1",
+                          "expr": "count(ALERTS{alertstate='firing',alertname!='Watchdog'}) OR vector(0)",
                           "format": "time_series",
                           "instant": true,
                           "intervalFactor": 1
@@ -5849,7 +5849,7 @@
                           "name": "${datasource}"
                         },
                         "spec": {
-                          "expr": "rate(ceph_osd_op_r_latency_sum[5m]) / rate(ceph_osd_op_r_latency_count[5m]) >= 0",
+                          "expr": "(rate(ceph_osd_op_r_latency_sum[5m]) / rate(ceph_osd_op_r_latency_count[5m]) >= 0) * 1000",
                           "format": "time_series",
                           "instant": false,
                           "interval": "$interval",
@@ -5993,7 +5993,7 @@
                           "name": "${datasource}"
                         },
                         "spec": {
-                          "expr": "rate(ceph_osd_op_w_latency_sum[5m]) / rate(ceph_osd_op_w_latency_count[5m]) >= 0",
+                          "expr": "(rate(ceph_osd_op_w_latency_sum[5m]) / rate(ceph_osd_op_w_latency_count[5m]) >= 0) * 1000",
                           "format": "time_series",
                           "instant": false,
                           "interval": "$interval",

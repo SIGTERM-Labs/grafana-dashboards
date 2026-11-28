@@ -5617,7 +5617,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "exemplar": true,
-                        "expr": "cnpg_pg_settings_setting{name=\"maintenance_work_mem\",namespace=~\"$namespace\",pod=~\"$instances\"}",
+                        "expr": "cnpg_pg_settings_setting{name=\"maintenance_work_mem\",namespace=~\"$namespace\",pod=~\"$instances\"} * 1024",
                         "instant": true,
                         "interval": "",
                         "legendFormat": "{{pod}}"
@@ -7091,7 +7091,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum(kube_pod_status_ready{namespace=\"$operatorNamespace\", pod=~\"cloudnative-pg.+|cnpg-controller-manager.+\", condition=\"true\"})",
+                        "expr": "sum(kube_pod_status_ready{namespace=\"$operatorNamespace\", pod=~\".*cloudnative-pg.+|cnpg-controller-manager.+\", condition=\"true\"})",
                         "instant": true,
                         "legendFormat": "Operator Status",
                         "range": false
@@ -8567,7 +8567,7 @@
                       "spec": {
                         "editorMode": "code",
                         "exemplar": false,
-                        "expr": "sum(kube_pod_status_ready{namespace=\"$operatorNamespace\", pod=~\"cloudnative-pg.+|cnpg-controller-manager.+\", condition=\"true\"})",
+                        "expr": "sum(kube_pod_status_ready{namespace=\"$operatorNamespace\", pod=~\".*cloudnative-pg.+|cnpg-controller-manager.+\", condition=\"true\"})",
                         "instant": true,
                         "legendFormat": "Ready Operator Pods",
                         "range": false
@@ -9251,7 +9251,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum(kube_pod_status_ready{namespace=\"$operatorNamespace\", pod=~\"cloudnative-pg.+|cnpg-controller-manager.+\", condition=\"true\"})",
+                        "expr": "sum(kube_pod_status_ready{namespace=\"$operatorNamespace\", pod=~\".*cloudnative-pg.+|cnpg-controller-manager.+\", condition=\"true\"})",
                         "instant": false,
                         "legendFormat": "Ready Operator Pods",
                         "range": true
@@ -11920,7 +11920,7 @@
             "text": "",
             "value": ""
           },
-          "definition": "label_values(controller_runtime_webhook_requests_total{webhook=\"/mutate-postgresql-cnpg-io-v1-cluster\"},namespace)",
+          "definition": "label_values(kube_pod_status_ready{pod=~\".*cloudnative-pg.+|cnpg-controller-manager.+\"},namespace)",
           "description": "Namespace where the CNPG operator is located",
           "hide": "dontHide",
           "includeAll": false,
@@ -11936,7 +11936,7 @@
             "kind": "DataQuery",
             "spec": {
               "qryType": 1,
-              "query": "label_values(controller_runtime_webhook_requests_total{webhook=\"/mutate-postgresql-cnpg-io-v1-cluster\"},namespace)",
+              "query": "label_values(kube_pod_status_ready{pod=~\".*cloudnative-pg.+|cnpg-controller-manager.+\"},namespace)",
               "refId": "PrometheusVariableQueryEditor-VariableQuery"
             },
             "version": "v0"
