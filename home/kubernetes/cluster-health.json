@@ -174,7 +174,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "max by (nodename) (((100 * (1 - node_filesystem_avail_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"} / node_filesystem_size_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"})) * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))",
+                        "expr": "max by (nodename) (((100 * (1 - node_filesystem_avail_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"} / node_filesystem_size_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"})) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")))",
                         "instant": true,
                         "legendFormat": "{{nodename}}"
                       },
@@ -282,7 +282,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "max by (node) (label_replace(100 * (1 - avg by (nodename) ((rate(node_cpu_seconds_total{job=~\".*node-exporter\",mode=\"idle\"}[5m]) * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))), \"node\", \"$1\", \"nodename\", \"(.*)\"))",
+                        "expr": "max by (node) (label_replace(100 * (1 - avg by (nodename) ((rate(node_cpu_seconds_total{job=~\".*node-exporter\",mode=\"idle\"}[5m]) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")))), \"node\", \"$1\", \"nodename\", \"(.*)\"))",
                         "format": "table",
                         "instant": true
                       },
@@ -303,7 +303,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "max by (node) (label_replace(100 * (1 - sum by (nodename) ((node_memory_MemAvailable_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")) / sum by (nodename) ((node_memory_MemTotal_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))), \"node\", \"$1\", \"nodename\", \"(.*)\"))",
+                        "expr": "max by (node) (label_replace(100 * (1 - sum by (nodename) ((node_memory_MemAvailable_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))) / sum by (nodename) ((node_memory_MemTotal_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")))), \"node\", \"$1\", \"nodename\", \"(.*)\"))",
                         "format": "table",
                         "instant": true
                       },
@@ -324,7 +324,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "max by (node) (label_replace(max by (nodename) (((100 * (1 - node_filesystem_avail_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"} / node_filesystem_size_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"})) * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")), \"node\", \"$1\", \"nodename\", \"(.*)\"))",
+                        "expr": "max by (node) (label_replace(max by (nodename) (((100 * (1 - node_filesystem_avail_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"} / node_filesystem_size_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"})) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))), \"node\", \"$1\", \"nodename\", \"(.*)\"))",
                         "format": "table",
                         "instant": true
                       },
@@ -1339,7 +1339,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "100 * (1 - avg by (nodename) ((rate(node_cpu_seconds_total{job=~\".*node-exporter\",mode=\"idle\"}[5m]) * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")))",
+                        "expr": "100 * (1 - avg by (nodename) ((rate(node_cpu_seconds_total{job=~\".*node-exporter\",mode=\"idle\"}[5m]) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))))",
                         "legendFormat": "{{nodename}}"
                       },
                       "version": "v0"
@@ -1443,7 +1443,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "100 * (1 - sum by (nodename) ((node_memory_MemAvailable_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")) / sum by (nodename) ((node_memory_MemTotal_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")))",
+                        "expr": "100 * (1 - sum by (nodename) ((node_memory_MemAvailable_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))) / sum by (nodename) ((node_memory_MemTotal_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))))",
                         "legendFormat": "{{nodename}}"
                       },
                       "version": "v0"
@@ -1547,7 +1547,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "max by (nodename, mountpoint) (((100 * (1 - node_filesystem_avail_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"} / node_filesystem_size_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"})) * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))",
+                        "expr": "max by (nodename, mountpoint) (((100 * (1 - node_filesystem_avail_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"} / node_filesystem_size_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"})) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")))",
                         "legendFormat": "{{nodename}} {{mountpoint}}"
                       },
                       "version": "v0"
@@ -1651,7 +1651,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum by (nodename) ((rate(node_network_receive_bytes_total{job=~\".*node-exporter\",device=~\"eth.*|ens.*|enp.*|eno.*|bond.*\"}[5m]) * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))",
+                        "expr": "sum by (nodename) ((rate(node_network_receive_bytes_total{job=~\".*node-exporter\",device=~\"eth.*|ens.*|enp.*|eno.*|bond.*\"}[5m]) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")))",
                         "legendFormat": "{{nodename}} rx"
                       },
                       "version": "v0"
@@ -1671,7 +1671,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "sum by (nodename) ((rate(node_network_transmit_bytes_total{job=~\".*node-exporter\",device=~\"eth.*|ens.*|enp.*|eno.*|bond.*\"}[5m]) * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))",
+                        "expr": "sum by (nodename) ((rate(node_network_transmit_bytes_total{job=~\".*node-exporter\",device=~\"eth.*|ens.*|enp.*|eno.*|bond.*\"}[5m]) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")))",
                         "legendFormat": "{{nodename}} tx"
                       },
                       "version": "v0"
@@ -2589,7 +2589,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "100 * (1 - avg((rate(node_cpu_seconds_total{job=~\".*node-exporter\",mode=\"idle\"}[5m]) * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")))",
+                        "expr": "100 * (1 - avg((rate(node_cpu_seconds_total{job=~\".*node-exporter\",mode=\"idle\"}[5m]) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))))",
                         "instant": true,
                         "legendFormat": "cluster"
                       },
@@ -2677,7 +2677,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "100 * (1 - sum((node_memory_MemAvailable_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")) / sum((node_memory_MemTotal_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")))",
+                        "expr": "100 * (1 - sum((node_memory_MemAvailable_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))) / sum((node_memory_MemTotal_bytes{job=~\".*node-exporter\"} * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))))",
                         "instant": true,
                         "legendFormat": "cluster"
                       },
@@ -2764,7 +2764,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "max(((100 * (1 - node_filesystem_avail_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"} / node_filesystem_size_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"})) * on(instance) group_left(nodename) node_uname_info) * on(nodename) group_left() label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\"))",
+                        "expr": "max(((100 * (1 - node_filesystem_avail_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"} / node_filesystem_size_bytes{job=~\".*node-exporter\",fstype=~\"ext4|xfs|btrfs\"})) * on(instance) group_left(nodename) max by (instance, nodename) (node_uname_info)) * on(nodename) group_left() max by (nodename) (label_replace(kube_node_info, \"nodename\", \"$1\", \"node\", \"(.*)\")))",
                         "instant": true,
                         "legendFormat": "cluster"
                       },
