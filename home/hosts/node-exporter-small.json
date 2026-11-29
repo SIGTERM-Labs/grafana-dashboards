@@ -112,7 +112,7 @@
                     "spanNulls": false,
                     "stacking": {
                       "group": "A",
-                      "mode": "none"
+                      "mode": "normal"
                     },
                     "thresholdsStyle": {
                       "mode": "off"
@@ -130,7 +130,8 @@
                         "value": 80
                       }
                     ]
-                  }
+                  },
+                  "unit": "percentunit"
                 },
                 "overrides": []
               },
@@ -748,7 +749,7 @@
                       }
                     ]
                   },
-                  "unit": "bytes"
+                  "unit": "Bps"
                 },
                 "overrides": [
                   {
@@ -760,6 +761,22 @@
                       {
                         "id": "custom.transform",
                         "value": "negative-Y"
+                      }
+                    ]
+                  },
+                  {
+                    "matcher": {
+                      "id": "byRegexp",
+                      "options": "/.*io time.*/"
+                    },
+                    "properties": [
+                      {
+                        "id": "unit",
+                        "value": "percentunit"
+                      },
+                      {
+                        "id": "custom.axisPlacement",
+                        "value": "right"
                       }
                     ]
                   }
@@ -1162,7 +1179,7 @@
                       }
                     ]
                   },
-                  "unit": "bytes"
+                  "unit": "bps"
                 },
                 "overrides": []
               },
@@ -1279,7 +1296,7 @@
                       }
                     ]
                   },
-                  "unit": "bytes"
+                  "unit": "bps"
                 },
                 "overrides": []
               },
