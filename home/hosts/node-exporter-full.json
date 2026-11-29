@@ -13305,7 +13305,6 @@
                 "fieldConfig": {
                   "defaults": {
                     "unit": "Bps",
-                    "decimals": 0,
                     "min": 0,
                     "thresholds": {
                       "mode": "absolute",
