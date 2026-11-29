@@ -328,6 +328,7 @@
             "spec": {
               "fieldConfig": {
                 "defaults": {
+                  "unit": "ms",
                   "color": {
                     "mode": "palette-classic"
                   },
@@ -493,6 +494,7 @@
             "spec": {
               "fieldConfig": {
                 "defaults": {
+                  "unit": "ms",
                   "color": {
                     "mode": "palette-classic"
                   },
@@ -823,6 +825,7 @@
             "spec": {
               "fieldConfig": {
                 "defaults": {
+                  "unit": "ms",
                   "color": {
                     "mode": "palette-classic"
                   },
@@ -2117,7 +2120,6 @@
       {
         "kind": "QueryVariable",
         "spec": {
-          "allValue": ".+",
           "allowCustomValue": true,
           "current": {
             "text": [
@@ -2154,7 +2156,6 @@
       {
         "kind": "QueryVariable",
         "spec": {
-          "allValue": ".+",
           "allowCustomValue": true,
           "current": {
             "text": [
