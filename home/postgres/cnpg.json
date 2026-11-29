@@ -1604,7 +1604,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "exemplar": true,
-                        "expr": "{__name__=~\"cnpg_collector_first_recoverability_point|barman_cloud_cloudnative_pg_io_first_recoverability_point\",namespace=~\"$namespace\",pod=~\"$instances\"}*1000 \u003e 0",
+                        "expr": "max by (pod) ({__name__=~\"cnpg_collector_first_recoverability_point|barman_cloud_cloudnative_pg_io_first_recoverability_point\",namespace=~\"$namespace\",pod=~\"$instances\"})*1000 \u003e 0",
                         "format": "time_series",
                         "interval": "",
                         "legendFormat": "{{pod}}"
