@@ -52,7 +52,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "exemplar": true,
-                        "expr": "sum(rate(coredns_forward_requests_total{instance=~\"$instance\"}[5m])) by (to)",
+                        "expr": "sum(rate(coredns_proxy_request_duration_seconds_count{proxy_name=\"forward\", instance=~\"$instance\"}[5m])) by (to)",
                         "interval": "",
                         "intervalFactor": 2,
                         "legendFormat": "{{to}}",
@@ -65,25 +65,7 @@
                 }
               ],
               "queryOptions": {},
-              "transformations": [
-                {
-                  "group": "filterFieldsByName",
-                  "kind": "Transformation",
-                  "spec": {
-                    "options": {
-                      "include": {
-                        "names": [
-                          "Time",
-                          "1.0.0.1:853",
-                          "1.1.1.1:853",
-                          "8.8.4.4:853",
-                          "8.8.8.8:853"
-                        ]
-                      }
-                    }
-                  }
-                }
-              ]
+              "transformations": []
             }
           },
           "id": 105,
@@ -875,7 +857,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "exemplar": true,
-                        "expr": "(sum(rate(coredns_cache_requests_total{instance=~\"$instance\"}[5m])) - sum(rate(coredns_cache_hits_total{instance=~\"$instance\", type=\"success\"}[5m]))) / sum(rate(coredns_cache_requests_total{instance=~\"$instance\"}[5m]))",
+                        "expr": "sum(rate(coredns_cache_misses_total{instance=~\"$instance\"}[5m])) / sum(rate(coredns_cache_requests_total{instance=~\"$instance\"}[5m]))",
                         "interval": "",
                         "legendFormat": "misses"
                       },
@@ -1528,7 +1510,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "exemplar": true,
-                        "expr": "histogram_quantile(0.99, sum(rate(coredns_forward_request_duration_seconds_bucket{instance=~\"$instance\"}[5m])) by (le))",
+                        "expr": "histogram_quantile(0.99, sum(rate(coredns_proxy_request_duration_seconds_bucket{proxy_name=\"forward\", instance=~\"$instance\"}[5m])) by (le))",
                         "format": "time_series",
                         "interval": "",
                         "intervalFactor": 2,
@@ -1552,7 +1534,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "exemplar": true,
-                        "expr": "histogram_quantile(0.90, sum(rate(coredns_forward_request_duration_seconds_bucket{instance=~\"$instance\"}[5m])) by (le))",
+                        "expr": "histogram_quantile(0.90, sum(rate(coredns_proxy_request_duration_seconds_bucket{proxy_name=\"forward\", instance=~\"$instance\"}[5m])) by (le))",
                         "format": "time_series",
                         "interval": "",
                         "intervalFactor": 2,
@@ -1576,7 +1558,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "exemplar": true,
-                        "expr": "histogram_quantile(0.50, sum(rate(coredns_forward_request_duration_seconds_bucket{instance=~\"$instance\"}[5m])) by (le))",
+                        "expr": "histogram_quantile(0.50, sum(rate(coredns_proxy_request_duration_seconds_bucket{proxy_name=\"forward\", instance=~\"$instance\"}[5m])) by (le))",
                         "format": "time_series",
                         "interval": "",
                         "intervalFactor": 2,
@@ -1694,7 +1676,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "exemplar": true,
-                        "expr": "sum(rate(coredns_forward_conn_cache_hits_total{instance=~\"$instance\"}[5m])) / sum(rate(coredns_forward_requests_total{instance=~\"$instance\"}[5m]))",
+                        "expr": "sum(rate(coredns_proxy_conn_cache_hits_total{proxy_name=\"forward\", instance=~\"$instance\"}[5m])) / (sum(rate(coredns_proxy_conn_cache_hits_total{proxy_name=\"forward\", instance=~\"$instance\"}[5m])) + sum(rate(coredns_proxy_conn_cache_misses_total{proxy_name=\"forward\", instance=~\"$instance\"}[5m])))",
                         "interval": "",
                         "intervalFactor": 2,
                         "legendFormat": "hits",
@@ -1717,7 +1699,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "exemplar": true,
-                        "expr": "(sum(rate(coredns_forward_requests_total{instance=~\"$instance\"}[5m])) - sum(rate(coredns_forward_conn_cache_hits_total{instance=~\"$instance\"}[5m]))) / sum(rate(coredns_forward_requests_total{instance=~\"$instance\"}[5m]))",
+                        "expr": "sum(rate(coredns_proxy_conn_cache_misses_total{proxy_name=\"forward\", instance=~\"$instance\"}[5m])) / (sum(rate(coredns_proxy_conn_cache_hits_total{proxy_name=\"forward\", instance=~\"$instance\"}[5m])) + sum(rate(coredns_proxy_conn_cache_misses_total{proxy_name=\"forward\", instance=~\"$instance\"}[5m])))",
                         "interval": "",
                         "intervalFactor": 2,
                         "legendFormat": "misses",
@@ -2121,7 +2103,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "exemplar": true,
-                        "expr": "sum(rate(coredns_forward_responses_total{instance=~\"$instance\"}[5m])) by (rcode)",
+                        "expr": "sum(rate(coredns_proxy_request_duration_seconds_count{proxy_name=\"forward\", instance=~\"$instance\"}[5m])) by (rcode)",
                         "interval": "",
                         "intervalFactor": 2,
                         "legendFormat": "{{rcode}}",
@@ -2328,7 +2310,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "exemplar": true,
-                        "expr": "sum(rate(coredns_forward_requests_total{instance=~\"$instance\"}[5m]))",
+                        "expr": "sum(rate(coredns_proxy_request_duration_seconds_count{proxy_name=\"forward\", instance=~\"$instance\"}[5m]))",
                         "format": "time_series",
                         "interval": "",
                         "intervalFactor": 2,
