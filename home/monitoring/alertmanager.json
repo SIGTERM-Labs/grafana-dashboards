@@ -203,7 +203,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ops"
+                },
                 "overrides": []
               },
               "options": {
@@ -332,7 +334,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ops"
+                },
                 "overrides": []
               },
               "options": {
@@ -482,7 +486,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "s"
+                },
                 "overrides": []
               },
               "options": {
@@ -611,9 +617,10 @@
                         "height": 7,
                         "repeat": {
                           "mode": "variable",
-                          "value": "integration"
+                          "value": "integration",
+                          "direction": "v"
                         },
-                        "width": 8,
+                        "width": 12,
                         "x": 0,
                         "y": 0
                       }
@@ -628,10 +635,11 @@
                         "height": 7,
                         "repeat": {
                           "mode": "variable",
-                          "value": "integration"
+                          "value": "integration",
+                          "direction": "v"
                         },
-                        "width": 8,
-                        "x": 8,
+                        "width": 12,
+                        "x": 12,
                         "y": 0
                       }
                     }
