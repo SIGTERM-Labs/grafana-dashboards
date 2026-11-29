@@ -2328,7 +2328,7 @@
                           "disableTextWrap": false,
                           "editorMode": "builder",
                           "exemplar": false,
-                          "expr": "avg by(runner) (watchable_subscribe_duration_seconds_sum{runner=~\"$Runner\", namespace=\"$Namespace\"})",
+                          "expr": "sum by(runner) (watchable_subscribe_duration_seconds_sum{runner=~\"$Runner\", namespace=\"$Namespace\"}) / sum by(runner) (watchable_subscribe_duration_seconds_count{runner=~\"$Runner\", namespace=\"$Namespace\"})",
                           "format": "time_series",
                           "fullMetaSearch": false,
                           "includeNullMetadata": true,
@@ -2355,11 +2355,11 @@
                         "spec": {
                           "disableTextWrap": false,
                           "editorMode": "builder",
-                          "expr": "max by(runner) (watchable_subscribe_duration_seconds_sum{runner=~\"$Runner\", namespace=\"$Namespace\"})",
+                          "expr": "histogram_quantile(0.99, sum by(le, runner) (watchable_subscribe_duration_seconds_bucket{runner=~\"$Runner\", namespace=\"$Namespace\"}))",
                           "fullMetaSearch": false,
                           "includeNullMetadata": true,
                           "instant": false,
-                          "legendFormat": "Max",
+                          "legendFormat": "p99",
                           "range": true,
                           "useBackend": false
                         }
@@ -2396,7 +2396,7 @@
                 },
                 "fieldConfig": {
                   "defaults": {
-                    "unit": "ms",
+                    "unit": "s",
                     "thresholds": {
                       "mode": "absolute",
                       "steps": [
