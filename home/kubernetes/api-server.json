@@ -76,7 +76,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "reqps"
+                },
                 "overrides": []
               },
               "options": {
@@ -203,7 +205,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "percentunit"
+                },
                 "overrides": []
               },
               "options": {
@@ -315,7 +319,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "s"
+                },
                 "overrides": []
               },
               "options": {
@@ -424,7 +430,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "ops"
+                },
                 "overrides": []
               },
               "options": {
@@ -510,7 +518,7 @@
                       "group": "",
                       "kind": "DataQuery",
                       "spec": {
-                        "expr": "sum(rate(workqueue_depth{job=\"apiserver\", instance=~\"$instance\", cluster=\"$cluster\"}[$__rate_interval])) by (instance, name)",
+                        "expr": "sum(workqueue_depth{job=\"apiserver\", instance=~\"$instance\", cluster=\"$cluster\"}) by (instance, name)",
                         "format": "time_series",
                         "intervalFactor": 2,
                         "legendFormat": "{{instance}} {{name}}"
@@ -646,7 +654,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "s"
+                },
                 "overrides": []
               },
               "options": {
@@ -755,7 +765,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "bytes"
+                },
                 "overrides": []
               },
               "options": {
@@ -1263,7 +1275,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "percentunit"
+                },
                 "overrides": []
               },
               "options": {
@@ -1499,7 +1513,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "reqps"
+                },
                 "overrides": []
               },
               "options": {
@@ -1626,7 +1642,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "percentunit"
+                },
                 "overrides": []
               },
               "options": {
@@ -1738,7 +1756,9 @@
             "kind": "VizConfig",
             "spec": {
               "fieldConfig": {
-                "defaults": {},
+                "defaults": {
+                  "unit": "s"
+                },
                 "overrides": []
               },
               "options": {

@@ -689,7 +689,7 @@
                       "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
-                        "expr": "rate(kubelet_volume_stats_used_bytes{namespace=~\"${namespace:regex}\", persistentvolumeclaim=~\"${pvc:regex}\", persistentvolumeclaim!~\"$pvc_exclude_pattern\"} [1h])",
+                        "expr": "delta(kubelet_volume_stats_used_bytes{namespace=~\"${namespace:regex}\", persistentvolumeclaim=~\"${pvc:regex}\", persistentvolumeclaim!~\"$pvc_exclude_pattern\"} [1h])",
                         "format": "time_series",
                         "instant": false,
                         "intervalFactor": 1,
